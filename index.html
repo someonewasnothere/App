@@ -10,14 +10,18 @@
     <h1> Organizer App</h1>
     <hr style="border: 3px solid #000000;">
 
-    
+    <!-- main container holding the shirts -->
     <section id="shirts">
         <form id="shirtForm">
             <input id="shirtInput" type="text" placeholder="Add item..." required/>
+            <input id="imageInput" type="file" accept="image/*"/>
             <button id="addItemBtn" type="submit">Add Item</button>
         </form>
         <div id="shirtList" class="item-list"></div>
     </section>
+
+
+    
 
 
     <script src="index.js"></script>
