@@ -11,21 +11,13 @@
     <hr style="border: 3px solid #000000;">
 
     
-    <div id="shirts">
-        <form id="itemInput">
-            <input id="shirtInput" type="text" placeholder="New task..." required/>
-            <input id="imageInput" type="file" accept="image/*" />
+    <section id="shirts">
+        <form id="shirtForm">
+            <input id="shirtInput" type="text" placeholder="Add item..." required/>
             <button id="addItemBtn" type="submit">Add Item</button>
         </form>
-        <!-- make better name for class and id soon idk -->
-        <div class="shirt-list" id="shirtList" aria-live="polite"></div>
-
-    </div>
-
-    <div id="pants">
-        
-    </div>
-
+        <div id="shirtList" class="item-list"></div>
+    </section>
 
 
     <script src="index.js"></script>
