@@ -1,4 +1,15 @@
 
+function createSound(src) {
+    const audio = new Audio(src);
+    audio.preload = 'auto';
+    return () => {
+        const shot = audio.cloneNode();
+        shot.play().catch(() => {});
+    };
+}
+
+const playClick = createSound('typing.wav');
+const playDing = createSound('typewritter ding.wav');
 
 function setupTracker({ formId, inputId, listId, imageInputId }) {
     const form = document.getElementById(formId);
@@ -7,6 +18,10 @@ function setupTracker({ formId, inputId, listId, imageInputId }) {
     const imageInput = document.getElementById(imageInputId);
 
     let items = [];
+
+    input.addEventListener('input', () => {
+        playClick();
+    });
 
     function render() {
         list.innerHTML = '';
@@ -52,6 +67,7 @@ function setupTracker({ formId, inputId, listId, imageInputId }) {
             title,
             imageUrl
         });
+        playDing();
         form.reset();
         input.focus();
         render();
