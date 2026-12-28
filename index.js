@@ -1,61 +1,73 @@
 
-const form=document.getElementById('shirtForm');
-const input = document.getElementById('shirtInput');
-const list = document.getElementById('shirtList');
-const imageInput = document.getElementById('imageInput');
 
-//holds a collection of every item added to list(text, image, or both)
-let items = [];
+function setupTracker({ formId, inputId, listId, imageInputId }) {
+    const form = document.getElementById(formId);
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    const imageInput = document.getElementById(imageInputId);
 
-//adds the inpputed items into the list now (text, image, or both)
-function render(){
-    list.innerHTML = '';
-    for (const item of items) {
-        const row = document.createElement('div');
-        row.className = 'item-row';
+    let items = [];
 
-        if (item.imageUrl) {
-            const img = document.createElement('img');
-            img.className = 'item-image';
-            img.src = item.imageUrl;
-            img.alt = item.title;
-            row.append(img);
-        };
+    function render() {
+        list.innerHTML = '';
+        for (const item of items) {
+            const row = document.createElement('div');
+            row.className = 'item-row';
 
-        const text = document.createElement('span');
-        text.textContent = item.title;
+            if (item.imageUrl) {
+                const img = document.createElement('img');
+                img.className = 'item-image';
+                img.src = item.imageUrl;
+                img.alt = item.title;
+                row.append(img);
+            }
 
-        //remove button that is with each element in the list, when clicked deletes the item obviously
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.textContent = 'Remove';
-        removeBtn.addEventListener('click', () => {
-            if (item.imageUrl) URL.revokeObjectURL(item.imageUrl);
-            items = items.filter((entry) => entry.id !== item.id);
-            render();
-        });
+            const text = document.createElement('span');
+            text.textContent = item.title;
 
-        row.append(text, removeBtn);
-        list.append(row);
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.textContent = 'Remove';
+            removeBtn.addEventListener('click', () => {
+                if (item.imageUrl) URL.revokeObjectURL(item.imageUrl);
+                items = items.filter((entry) => entry.id !== item.id);
+                render();
+            });
+
+            row.append(text, removeBtn);
+            list.append(row);
+        }
     }
-}
 
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const title = input.value.trim();
+        if (!title) return;
 
-//waits for the submit button to be clicked and updates the page with the item
-form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const title = input.value.trim();
-    if (!title) return;
+        const file = imageInput.files[0];
+        const imageUrl = file ? URL.createObjectURL(file) : "";
 
-    const file = imageInput.files[0];
-    const imageUrl = file ? URL.createObjectURL(file) : "";
-
-    items.push({
-        id: crypto.randomUUID(),
-        title,
-        imageUrl
+        items.push({
+            id: crypto.randomUUID(),
+            title,
+            imageUrl
+        });
+        form.reset();
+        input.focus();
+        render();
     });
-    form.reset();
-    input.focus();
-    render();
+};
+
+setupTracker({
+    formId: 'shirtForm',
+    inputId: 'shirtInput',
+    listId: 'shirtList',
+    imageInputId: 'imageInput'
+});
+
+setupTracker({
+    formId: 'pantsForm',
+    inputId: 'pantsInput',
+    listId: 'pantsList',
+    imageInputId: 'pantsimageInput'
 });
