@@ -19,12 +19,13 @@ tagFilter.addEventListener('input', () => {
 });
 
 //gets all inputted items and renders them in the list, and displays them
-function setupTracker({ formId, inputId, listId, imageInputId, tagInputId }) {
+function setupTracker({ formId, inputId, listId, imageInputId, tagInputId, locationInputId }) {
     const form = document.getElementById(formId);
     const input = document.getElementById(inputId);
     const list = document.getElementById(listId);
     const imageInput = document.getElementById(imageInputId);
     const tagInput = document.getElementById(tagInputId);
+    const locationInput = document.getElementById(locationInputId);
 
 
     let items = [];
@@ -80,6 +81,13 @@ function setupTracker({ formId, inputId, listId, imageInputId, tagInputId }) {
                 });
                 row.append(tagBadge);
             }
+
+            if (item.location) {
+                const locationBadge = document.createElement('span');
+                locationBadge.className = 'item-location';
+                locationBadge.textContent = item.location;
+                row.append(locationBadge);
+            }
             row.append(removeBtn);
             list.append(row);
         }
@@ -91,6 +99,7 @@ function setupTracker({ formId, inputId, listId, imageInputId, tagInputId }) {
         event.preventDefault();
         const title = input.value.trim();
         const tag = (tagInput?.value ?? '').trim();
+        const location = (locationInput?.value ?? '').trim();
         if (!title) return;
 
         const file = imageInput.files[0];
@@ -100,6 +109,7 @@ function setupTracker({ formId, inputId, listId, imageInputId, tagInputId }) {
             id: crypto.randomUUID(),
             title,
             tag,
+            location,
             imageUrl
         });
         playDing();
@@ -114,7 +124,8 @@ setupTracker({
     inputId: 'shirtInput',
     listId: 'shirtList',
     imageInputId: 'imageInput',
-    tagInputId: 'shirtTag'
+    tagInputId: 'shirtTag',
+    locationInputId: 'shirtLocation'
 });
 
 setupTracker({
@@ -122,7 +133,8 @@ setupTracker({
     inputId: 'pantsInput',
     listId: 'pantsList',
     imageInputId: 'pantsimageInput',
-    tagInputId: 'pantsTag'
+    tagInputId: 'pantsTag',
+    locationInputId: 'pantsLocation'
 });
 
 setupTracker({
@@ -130,5 +142,6 @@ setupTracker({
     inputId: 'miscInput',
     listId: 'miscList',
     imageInputId: 'miscimageInput',
-    tagInputId: 'miscTag'
+    tagInputId: 'miscTag',
+    locationInputId: 'miscLocation'
 });
