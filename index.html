@@ -9,27 +9,43 @@
 <body>
     <h1> Organizer App</h1>
     <hr style="border: 3px solid #000000;">
+    <input id="tagFilter" type="text" placeholder="Filter by tag..."/>
 
     <!-- main container holding the shirts -->
+    <h1>Shirts</h1>
     <section id="shirts">
         <form id="shirtForm">
             <input id="shirtInput" type="text" placeholder="Add item..." required/>
             <input id="imageInput" type="file" accept="image/*"/>
+            <input id="shirtTag" type="text" placeholder="Add tag..."/>
             <button id="addItemBtn" type="submit">Add Shirt Item</button>
         </form>
         <div id="shirtList" class="item-list"></div>
     </section>
 
     <!-- main container holding the pants -->
+    <h1>Pants</h1>
     <section id="pants">
         <form id="pantsForm">
             <input id="pantsInput" type="text" placeholder="Add item..." required/>
             <input id="pantsimageInput" type="file" accept="image/*"/>
+            <input id="pantsTag" type="text" placeholder="Add tag..."/>
             <button id="addItemBtnpants" type="submit">Add Pant Item</button>
         </form>
         <div id="pantsList" class="item-list"></div>
     </section>
 
+    <!-- main container for other items -->
+    <h1>Other Items</h1>
+    <section id="misc">
+        <form id="miscForm">
+            <input id="miscInput" type="text" placeholder="Add item..." required/>
+            <input id="miscimageInput" type="file" accept="image/*"/>
+            <input id="miscTag" type="text" placeholder="Add tag..."/>
+            <button id="addItemBtnmisc" type="submit">Add Other Item</button>
+        </form>
+        <div id="miscList" class="item-list"></div>
+    </section>
 
 
 

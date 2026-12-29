@@ -11,21 +11,40 @@ function createSound(src) {
 const playClick = createSound('typing.wav');
 const playDing = createSound('typewritter ding.wav');
 
-function setupTracker({ formId, inputId, listId, imageInputId }) {
+const tagFilter = document.getElementById('tagFilter');
+const renderCallbacks = [];
+
+tagFilter.addEventListener('input', () => {
+    for (const fn of renderCallbacks) fn();
+});
+
+//gets all inputted items and renders them in the list, and displays them
+function setupTracker({ formId, inputId, listId, imageInputId, tagInputId }) {
     const form = document.getElementById(formId);
     const input = document.getElementById(inputId);
     const list = document.getElementById(listId);
     const imageInput = document.getElementById(imageInputId);
+    const tagInput = document.getElementById(tagInputId);
+
 
     let items = [];
 
     input.addEventListener('input', () => {
         playClick();
     });
+    tagInput.addEventListener('input', () => {
+        playClick();
+    });
 
     function render() {
+        const activeFilter = tagFilter.value.trim().toLowerCase();
         list.innerHTML = '';
-        for (const item of items) {
+
+        const visibleItems = activeFilter
+            ? items.filter((item) => (item.tag ?? '').toLowerCase().includes(activeFilter))
+            : items;
+
+        for (const item of visibleItems) {
             const row = document.createElement('div');
             row.className = 'item-row';
 
@@ -49,14 +68,29 @@ function setupTracker({ formId, inputId, listId, imageInputId }) {
                 render();
             });
 
-            row.append(text, removeBtn);
+            row.append(text);
+
+            if (item.tag) {
+                const tagBadge = document.createElement('span');
+                tagBadge.className = 'item-tag';
+                tagBadge.textContent = item.tag;
+                tagBadge.addEventListener('click', () => {
+                    tagFilter.value = item.tag;
+                    for (const fn of renderCallbacks) fn();
+                });
+                row.append(tagBadge);
+            }
+            row.append(removeBtn);
             list.append(row);
         }
     }
 
+    renderCallbacks.push(render);
+
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         const title = input.value.trim();
+        const tag = (tagInput?.value ?? '').trim();
         if (!title) return;
 
         const file = imageInput.files[0];
@@ -65,6 +99,7 @@ function setupTracker({ formId, inputId, listId, imageInputId }) {
         items.push({
             id: crypto.randomUUID(),
             title,
+            tag,
             imageUrl
         });
         playDing();
@@ -78,12 +113,22 @@ setupTracker({
     formId: 'shirtForm',
     inputId: 'shirtInput',
     listId: 'shirtList',
-    imageInputId: 'imageInput'
+    imageInputId: 'imageInput',
+    tagInputId: 'shirtTag'
 });
 
 setupTracker({
     formId: 'pantsForm',
     inputId: 'pantsInput',
     listId: 'pantsList',
-    imageInputId: 'pantsimageInput'
+    imageInputId: 'pantsimageInput',
+    tagInputId: 'pantsTag'
+});
+
+setupTracker({
+    formId: 'miscForm',
+    inputId: 'miscInput',
+    listId: 'miscList',
+    imageInputId: 'miscimageInput',
+    tagInputId: 'miscTag'
 });
