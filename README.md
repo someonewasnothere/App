@@ -15,6 +15,9 @@ You can filter your clothes by the special tag that you pick (such as purple, cu
 Location system:
 You can attach the location(drawer A spot 1, closet, under bed) to each item when you add it. This is my favorite part because now you filter whatever piece of clothing you want and know the EXACT location instantly without having to sift through you closet.
 
+Bonus:
+The headers type themself like a typewriter! This was also a pain to add, but I liked it because now I kinda know how to animate text, might make a game from just characters like I've seen online before
+Also just added a combo tracker (kinda). Every time you add an item with a tag your combo goes up. Every time you search a tag your combo goes up. This feature is a bit funky, like it goes up each letter you input or delete, but I'm too tired to fix it soooo anyways. The big idea is that you combo goes up anytime you use tags.
 
 Instructions:
 You can click and type in the "Add item...", "Add tag", "Filter by tag", "Add location" boxes (basically all the boxes besides the choose file and submit boxes). You MUST have a item, the other spots are optional. You can click "Add (category) item" which is last to actually send it to your list. You can remove an item if you want once its added. To use the tag filter you just type out the name of the tag you want to search (must be identical in spelling to tag, upper or lowercase does not matter)

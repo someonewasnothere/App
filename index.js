@@ -8,6 +8,33 @@ function createSound(src) {
     };
 }
 
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function typeText(el, speed=55,{sound=false}={}){
+    const fullText=el.dataset.fullText ?? el.textContent.trim();
+    el.dataset.fullText = fullText;
+    el.textContent = '';
+    el.classList.add('reveal','typing');
+
+    for (const char of fullText) {
+        el.textContent += char;
+        if (sound && char.trim()) playClick();
+        await sleep(speed);
+    }
+    el.classList.remove('typing');
+}
+
+async function runHeadingTypewriter(){
+    const headings = document.querySelectorAll('h1');
+    for (const h1 of headings){
+        await typeText(h1, 55, { sound: false });
+        await sleep(160);
+    }
+}
+runHeadingTypewriter();
+
 const playClick = createSound('typing.wav');
 const playDing = createSound('typewritter ding.wav');
 
@@ -16,6 +43,19 @@ const renderCallbacks = [];
 
 tagFilter.addEventListener('input', () => {
     for (const fn of renderCallbacks) fn();
+});
+
+let tagCombo = 0;
+const tagComboEl = document.getElementById('tagCombo');
+
+function addTagCombo() {
+    tagCombo++;
+    tagComboEl.textContent = `Combo: ${tagCombo}`;
+}
+
+tagFilter.addEventListener('input', () => {
+    for (const fn of renderCallbacks) fn();
+    if (tagFilter.value.trim()) addTagCombo();
 });
 
 //gets all inputted items and renders them in the list, and displays them
@@ -77,6 +117,7 @@ function setupTracker({ formId, inputId, listId, imageInputId, tagInputId, locat
                 tagBadge.textContent = item.tag;
                 tagBadge.addEventListener('click', () => {
                     tagFilter.value = item.tag;
+                    addTagCombo();
                     for (const fn of renderCallbacks) fn();
                 });
                 row.append(tagBadge);
@@ -112,6 +153,7 @@ function setupTracker({ formId, inputId, listId, imageInputId, tagInputId, locat
             location,
             imageUrl
         });
+        if (tag) addTagCombo();
         playDing();
         form.reset();
         input.focus();
